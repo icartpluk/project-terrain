@@ -10,3 +10,20 @@ Audience: introductory computing and research-methods students. No robot hardwar
 - 5 minutes: write a short limitations statement and share a reproducibility record.
 
 Assessment: students should explain determinism, identify at least two model limitations, and distinguish simulation evidence from real-world validation. See the [researcher guide](researcher-guide.md) and [reproducibility guide](reproducibility.md).
+
+## Glossary
+
+- **Model:** a simplified representation of a system.
+- **Determinism:** identical inputs and initial conditions produce identical modeled results.
+- **Replay:** presentation of previously recorded results.
+- **Validation:** assessment of whether evidence supports a specified claim.
+
+## Assessment rubric (6 points)
+
+| Criterion | 2 points | 1 point | 0 points |
+| --- | --- | --- | --- |
+| Determinism | Accurate definition and example | Partial explanation | Missing or incorrect |
+| Limitations | Two distinct limitations | One limitation | None |
+| Evidence | Clearly separates observation and inference | Partial distinction | Unsupported claim |
+
+Provide the text documentation as an alternative for learners unable to use animated displays. Allow written or verbal responses.
