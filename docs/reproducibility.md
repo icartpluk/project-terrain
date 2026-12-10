@@ -17,3 +17,19 @@ Preserve the original artifact and record discrepancies rather than silently dis
 ## Citation guidance
 
 Cite Project TERRAIN, the repository URL, the exact revision and access date. A DOI has not been established here; do not invent one. External coverage is not peer review.
+
+## Illustrative completed record (not a measured result)
+
+| Field | Example |
+| --- | --- |
+| Revision | Record the actual full commit SHA before reporting |
+| Environment | Example: desktop browser; record actual version |
+| Artifact | Hosted dashboard |
+| Configuration | Record displayed map and scenario |
+| Observation | Example only: a recorded replay displays a status label |
+| Repeat observation | Example only: the same label appears on replay |
+| Limitations | Fixed artifact; no independent execution or physical measurement |
+
+Replace every illustrative value with actual observations before publishing. If the hosted artifact revision cannot be established, explicitly report it as unknown rather than assuming it matches the current default branch.
+
+Machine-readable citation metadata is available in [CITATION.cff](../CITATION.cff).
