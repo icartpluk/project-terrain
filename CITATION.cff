@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and record the exact commit revision."
+title: "Project TERRAIN"
+type: software
+authors:
+  - name: "Project TERRAIN contributors"
+repository-code: "https://github.com/icartpluk/project-terrain"
+url: "https://icartpluk.github.io/project-terrain/"

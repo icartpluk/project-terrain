@@ -6,6 +6,17 @@ A research and engineering proposal exploring whether modified Tesla Optimus hum
 
 **Status:** Concept proposal; not an operational plan, Tesla affiliation, or demonstrated capability.
 
+## Research and educational use
+
+TERRAIN's public grid simulator offers a lightweight environment for studying abstract navigation, reproducibility and fault tolerance without specialized hardware or a high-fidelity physics engine. It is intended for educational exploration and independent technical review, not physical deployment or safety certification.
+
+The research documentation distinguishes conceptual safety requirements from demonstrated simulated behavior. The original proposal and scope limitations remain preserved below.
+
+- [Live browser demonstration](https://icartpluk.github.io/project-terrain/)
+- [Simulation instructions](simulation/README.md)
+- [Independent engineering review discussion](https://github.com/icartpluk/project-terrain/issues/23)
+- [Custom-seed discussion](https://github.com/icartpluk/project-terrain/issues/31)
+
 ## Watch the grid simulation
 On Windows, double-click **START-DEMO.bat** after downloading and extracting the repository. Or run `python simulation/start.py` on any platform to generate the operations dashboard at `results/operations-dashboard.html` and open it in your browser. Python 3.11 or newer is required to generate it; the resulting HTML file opens on its own without Python. For the full-featured replay with seeded maps, map editing and limited-view exploration, run `python simulation/start.py --detailed-replay`. See [local run instructions and controls](simulation/README.md). No third-party packages are required.
 
@@ -16,6 +27,11 @@ The detailed replay includes a limited-view exploration panel. It advances throu
 **[Open the live dashboard](https://icartpluk.github.io/project-terrain/)** on desktop or mobile.
 
 The default launcher uses [`presentation/index.html`](presentation/index.html), a responsive operations dashboard generated from the deterministic Python model. Select the original grid or a seeded environment, then inspect the recorded result for each scenario. The browser displays precomputed results; it does not generate maps, plan routes, or invent fault behavior. Rebuild the checked-in page after changing the simulator with `python presentation/build.py` (use `--seed` and `--maps` to choose a repeatable seed bank). The dashboard remains an inert software demonstration: it does not model hardware capability, sensors, actuators, physical stopping, or safety certification.
+
+## Research and teaching guides
+- [Researcher quick start](docs/researcher-guide.md)
+- [Educator guide](docs/educator-guide.md)
+- [Reproducibility and citation guidance](docs/reproducibility.md)
 
 ## Project documents
 - [Original proposal — preserved wording](docs/original-proposal.md)
