@@ -28,6 +28,19 @@ jobs:
       - name: Build dashboard from deterministic simulation
         run: python presentation/build.py --output _site/index.html
 
+      - name: Add analytics to hosted dashboard only
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          page = Path("_site/index.html")
+          html = page.read_text(encoding="utf-8")
+          marker = "</head>"
+          assert html.count(marker) == 1
+          script = '<script data-goatcounter="https://project-terrain.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+          assert "data-goatcounter=" not in html
+          page.write_text(html.replace(marker, script + "\n" + marker), encoding="utf-8")
+          PY
+
       - name: Upload dashboard for GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
