@@ -182,6 +182,9 @@ def simulate_partial_observation(grid=GRID, sensor_radius=1,
 
         position = next_position
         moves += 1
+        # Record sensing at the arrival cell before taking the replay snapshot.
+        _observe(truth, observation, position, sensor_radius)
+        visible_after = sum(cell is not None for row in observation for cell in row)
         events.append({
             "tick": tick, "event": "MOVE", "position": list(position),
             "newly_observed_cells": visible_after - visible_before,

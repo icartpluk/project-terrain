@@ -11,7 +11,7 @@ class PartialObservationTests(unittest.TestCase):
         self.assertEqual(result["status"], "GOAL_REACHED")
         self.assertEqual(result["initial_observation"][1][3], "?")
         self.assertEqual(result["position"], [7, 1])
-        self.assertEqual(result["known_map"][1], "#S.....G?")
+        self.assertEqual(result["known_map"][1], "#S.....G#")
         self.assertTrue(all(event["newly_observed_cells"] >= 0
                             for event in result["events"]))
 

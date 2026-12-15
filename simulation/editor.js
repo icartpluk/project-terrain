@@ -1,6 +1,8 @@
 // Match sim.py's Dijkstra ordering: distance, x, then y.
 // Offline edits use this browser model; exported maps retain Python events.
 function editedReplay(grid, faultTick, communicationDelay=0, stoppingDelay=0) {
+  if (!Number.isSafeInteger(faultTick) || faultTick < 1)
+    throw new Error("fault_tick must be a positive safe integer");
   const locate = symbol => {
     for (let y=0;y<grid.length;y++) for (let x=0;x<grid[y].length;x++)
       if (grid[y][x] === symbol) return [x,y];
