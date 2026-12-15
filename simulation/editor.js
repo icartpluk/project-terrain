@@ -91,9 +91,12 @@ el("apply-delays").onclick=()=>{
 function editCell(x,y) {
   const cell=data.grid[y][x], rows=data.grid.map(row=>[...row]);
   if(x===0 || y===0 || y===rows.length-1 || x===rows[y].length-1 || cell==="S") return;
-  if(el("edit-tool").value==="goal") {
-    for(const row of rows) for(let i=0;i<row.length;i++) if(row[i]==="G") row[i]=".";
-    rows[y][x]="G";
+  const tool=el("edit-tool").value;
+  if(tool==="start" || tool==="goal") {
+    const marker=tool==="start"?"S":"G";
+    if(cell==="G") return;
+    for(const row of rows) for(let i=0;i<row.length;i++) if(row[i]===marker) row[i]=".";
+    rows[y][x]=marker;
   } else {
     if(cell==="G") {
       el("edit-message").textContent="Move the destination before placing an obstacle there.";
@@ -112,13 +115,16 @@ function editCell(x,y) {
 }
 function drawEditor() {
   const editor=el("editor");
+  const route=new Set(data.trials[0].events.map(event=>event.position.join(",")));
+  el("route").textContent=route.size ? `Planned route · ${route.size} steps` : "No route · clear obstacles between S and G";
   editor.replaceChildren();
   editor.style.gridTemplateColumns=`repeat(${data.grid[0].length}, 1fr)`;
   editor.style.minWidth=(data.grid[0].length*30)+"px";
   data.grid.forEach((row,y)=>[...row].forEach((cell,x)=>{
     const button=document.createElement("button");
     button.type="button"; button.textContent=cell==="."?"·":cell;
-    button.className=cell==="#"?"wall":"";
+    button.className=cell==="#" ? "wall" : cell==="S" || cell==="G" ? "endpoint" :
+      route.has([x,y].join(",")) ? "route" : "";
     button.disabled=x===0 || y===0 || y===data.grid.length-1 || x===row.length-1 || cell==="S";
     button.setAttribute("aria-label",`Cell ${x}, ${y}: ${{".":"open","#":"obstacle",S:"start",G:"destination",O:"foam marker"}[cell]}`);
     button.onclick=()=>editCell(x,y);

@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TERRAIN — Underground grid replay</title>
+<title>TERRAIN — Map editor and replay</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #111b24; color: #ecf3f8; font: 16px system-ui, sans-serif; }
@@ -49,10 +49,45 @@
     .safety button { flex: 1 1 120px; }
     .legend { gap: 8px; font-size: .85rem; }
   }
+  a { color: #75d6ff; }
+  #editor button.route { background: #18567a; }
+  #editor button.endpoint { background: #84ffb4; color: #111b24; font-weight: bold; }
+  #route { color: #75d6ff; font-weight: bold; }
 </style>
 <main>
-  <h1>TERRAIN / Underground grid</h1>
-  <p class="intro">Choose a scenario, press Play, and watch the robot. This is a fictional software demo.</p>
+  <h1>TERRAIN / Map editor</h1>
+  <p class="intro">Edit the grid to generate a route, then choose a scenario and press Play. Simulation only.</p>
+  <details>
+    <summary>Choose, save or load a map</summary>
+    <div class="controls">
+      <label>Map <select id="world"></select></label>
+      <button id="save-map">Save map</button>
+      <label>Load map <input id="load-map" type="file" accept=".json,application/json"></label>
+    </div>
+    <p>Save map downloads a file you can keep. Load map reopens it. Changing maps discards edits that you have not saved.</p>
+  </details>
+  <details id="editing">
+    <summary>Edit this map</summary>
+    <p>Choose a tool and click a cell below. Each edit starts a new replay. The boundary stays fixed. Blue cells show the planned route. Arrow keys move between editable cells.</p>
+    <div class="controls">
+      <label>Tool <select id="edit-tool"><option value="obstacle">Toggle obstacle</option><option value="start">Set start</option><option value="goal">Set destination</option></select></label>
+      <button id="restore-map">Restore map</button>
+    </div>
+    <p id="route" role="status"></p>
+    <div class="editor-scroll" tabindex="0" role="region" aria-label="Scrollable map editor"><div id="editor" aria-label="Map editing cells"></div></div>
+    <p>On a small screen, scroll sideways inside the editor to reach more cells. <a href="#replay">Go to replay ↓</a></p>
+  </details>
+  <p id="edit-message" role="status" aria-live="polite"></p>
+  <details>
+    <summary>Communication and stopping delays</summary>
+    <div class="controls">
+      <label>Communication delay (ticks) <input id="communication-delay" type="number" min="0" max="100" step="1" value="0"></label>
+      <label>Stopping delay (ticks) <input id="stopping-delay" type="number" min="0" max="100" step="1" value="0"></label>
+      <button id="apply-delays">Apply delays</button>
+    </div>
+    <p>Zero means the original instant stop. E-stop bypasses communication delay. During a delay the robot follows its existing route, up to one cell per tick; it waits at G if it arrives before the stop. This is an idealized software model, not physical braking.</p>
+  </details>
+  <h2 id="replay">Route replay</h2>
   <div class="controls">
     <label>Scenario <select id="scenario">
       <option value="0">Normal navigation</option>
@@ -84,16 +119,6 @@
     <p id="partial-status" role="status" aria-live="polite"></p>
     <pre id="partial-map" tabindex="0" aria-label="Current observed map. Question marks are unknown cells; R marks the robot."></pre>
   </section>
-  <p id="edit-message" role="status" aria-live="polite"></p>
-  <details>
-    <summary>Communication and stopping delays</summary>
-    <div class="controls">
-      <label>Communication delay (ticks) <input id="communication-delay" type="number" min="0" max="100" step="1" value="0"></label>
-      <label>Stopping delay (ticks) <input id="stopping-delay" type="number" min="0" max="100" step="1" value="0"></label>
-      <button id="apply-delays">Apply delays</button>
-    </div>
-    <p>Zero means the original instant stop. E-stop bypasses communication delay. During a delay the robot follows its existing route, up to one cell per tick; it waits at G if it arrives before the stop. This is an idealized software model, not physical braking.</p>
-  </details>
   <details>
     <summary>Playback tools</summary>
     <div class="controls">
@@ -101,25 +126,6 @@
       <label>Tick duration <select id="speed"><option value="600">0.6 seconds</option><option value="200">0.2 seconds</option><option value="1200">1.2 seconds</option></select></label>
       <label>Replay tick <input id="seek" type="range" min="0" value="0"></label>
     </div>
-  </details>
-  <details>
-    <summary>Choose, save or load a map</summary>
-    <div class="controls">
-      <label>Map <select id="world"></select></label>
-      <button id="save-map">Save map</button>
-      <label>Load map <input id="load-map" type="file" accept=".json,application/json"></label>
-    </div>
-    <p>Save map downloads a file you can keep. Load map reopens it. Changing maps discards edits that you have not saved.</p>
-  </details>
-  <details>
-    <summary>Edit this map</summary>
-    <p>Choose a tool and click a cell below. Each edit starts a new replay. The boundary and start stay fixed. Arrow keys move between editable cells.</p>
-    <div class="controls">
-      <label>Tool <select id="edit-tool"><option value="obstacle">Toggle obstacle</option><option value="goal">Set destination</option></select></label>
-      <button id="restore-map">Restore map</button>
-    </div>
-    <div class="editor-scroll" tabindex="0" role="region" aria-label="Scrollable map editor"><div id="editor" aria-label="Map editing cells"></div></div>
-    <p>On a small screen, scroll sideways inside the editor to reach more cells.</p>
   </details>
   <details>
     <summary>How the demo works</summary>

@@ -60,7 +60,9 @@ The scenario selector still demonstrates scheduled faults at the configured faul
 
 ## Edit a map
 
-Open **Edit this map** below the map. Choose **Toggle obstacle** and click a cell in the editing grid to add or remove an obstacle. Choose **Set destination** and click a cell to move G there (including clearing an obstacle). Start S and boundary cells stay fixed; obstacles cannot replace G. Cells are keyboard-accessible buttons.
+Open **Edit this map** above the replay. Select **Toggle obstacle**, **Set start** or **Set destination**, then tap or click an interior cell. Moving S or G clears any obstacle there and opens the old cell. The boundary stays fixed and the two endpoints cannot overlap. Arrow keys move between editable buttons. On narrow screens, scroll inside the grid.
+
+Each edit resets playback and regenerates the shortest route using distance, then x, then y to break ties. Blue cells preview normal navigation. A fault scenario can stop earlier. If no route exists, clear obstacles or move an endpoint. Use **Choose, save or load a map** to keep a JSON copy before switching maps or leaving the page. Imported maps are processed in the browser and replay events are recomputed locally.
 
 Every edit pauses playback, clears the old trail, and recomputes all four scenarios. Press **Play** to watch the new route. A blocked destination reports **NO ROUTE**. **Reset** restarts the edited replay; **Restore map** discards edits and reloads the selected original map. Changing maps or closing/reloading the file also discards edits. The label **Custom map (unsaved)** distinguishes edited maps from the displayed original seeds.
 
