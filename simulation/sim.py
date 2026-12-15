@@ -46,8 +46,8 @@ def plan(start, goal, grid=GRID):
     return []
 
 def simulate(scenario="normal", fault_tick=8, grid=GRID):
-    if fault_tick < 1:
-        raise ValueError("fault_tick must be >= 1")
+    if type(fault_tick) is not int or fault_tick < 1:
+        raise ValueError("fault_tick must be an integer >= 1")
     if scenario not in ("normal","link_loss","estop","unauthorized"):
         raise ValueError("Unknown scenario")
     path=plan(locate("S",grid),locate("G",grid),grid)
