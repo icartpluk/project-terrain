@@ -1,14 +1,10 @@
 # Project TERRAIN
-**Teleoperated Exploration, Recovery Robotics, and Autonomous Infrastructure Navigation**
 
-## Mission
-A research and engineering proposal exploring whether modified Tesla Optimus humanoid robots, supported by specialized equipment and qualified human operators, could help recover hazardous nuclear materials from damaged underground facilities in Iran without exposing personnel unnecessarily.
-
-**Status:** Concept proposal; not an operational plan, Tesla affiliation, or demonstrated capability.
+A lightweight deterministic grid simulation for studying reproducibility, abstract navigation and scripted fault responses in education and software research. Simulation only; not physical hardware validation.
 
 ## Research and educational use
 
-TERRAIN's public grid simulator offers a lightweight environment for studying abstract navigation, reproducibility and fault tolerance without specialized hardware or a high-fidelity physics engine. It is intended for educational exploration and independent technical review, not physical deployment or safety certification.
+TERRAIN's public grid simulator offers a lightweight environment for studying abstract navigation, reproducibility and scripted fault responses without specialized hardware or a high-fidelity physics engine. It is intended for educational exploration and independent technical review, not physical deployment or safety certification.
 
 The research documentation distinguishes conceptual safety requirements from demonstrated simulated behavior. The original proposal and scope limitations remain preserved below.
 
@@ -30,6 +26,7 @@ The default launcher uses [`presentation/index.html`](presentation/index.html), 
 
 ## Research and teaching guides
 - [Researcher quick start](docs/researcher-guide.md)
+- [Model contract and expected behavior](docs/model-contract.md)
 - [Educator guide](docs/educator-guide.md)
 - [Reproducibility and citation guidance](docs/reproducibility.md)
 
