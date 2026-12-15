@@ -6,6 +6,10 @@ A lightweight deterministic grid simulation for studying reproducibility, abstra
 
 [Watch the 48-second TERRAIN demonstration on YouTube](https://youtube.com/shorts/B3B9RpvBM-4), then [try the live simulation](https://icartpluk.github.io/project-terrain/) or [edit a custom map](https://icartpluk.github.io/project-terrain/editor.html). The video illustrates simulated navigation and scripted fault responses, not physical hardware validation.
 
+## Free teacher resources
+
+**[Download the Grade 8 STEM teacher package (PDF)](docs/TERRAIN_Grade8_STEM_Teacher_Package.pdf)** — a state-neutral 45-minute lesson, printable worksheets, answer key, offline activity and science-fair extension. No coding or robotics hardware required.
+
 ## Interactive map editor
 
 Open the [map editor](https://icartpluk.github.io/project-terrain/editor.html) from the dashboard on desktop or mobile. Place the start and destination, toggle obstacles and inspect the generated route. Choose normal navigation, link loss, E-stop or unauthorized command and press **Play**. During playback you can also trigger a simulated fault. **Reset** rewinds the current map. [Editing and JSON file controls](simulation/README.md) work locally in your browser.
