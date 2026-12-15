@@ -330,3 +330,8 @@ console.log('Timing checks passed: Python parity, scheduled/live phases, distanc
   assert.equal(element('map-info').textContent,'Original demo');
   console.log('Save/load checks passed: round trip, download cleanup, invalid files, no route, and stale reads.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+// Direct callers must not silently bypass scheduled fault injection.
+for (const tick of ['true','false','1.5','NaN','Infinity','"1"','null','undefined','0','-1','9007199254740992']) {
+  assert.throws(() => vm.runInContext(`editedReplay(['#####','#S.G#','#####'],${tick})`, context), /fault.tick/i);
+}
