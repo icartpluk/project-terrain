@@ -8,12 +8,27 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "presentation"))
 
+from build_site import build_site
 from build import render_html, simulation_payload  # noqa: E402
 from batch import generate_environment  # noqa: E402
 from sim import GRID, locate, simulate  # noqa: E402
 
 
 class PresentationTests(unittest.TestCase):
+    def test_public_pages(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            build_site(directory)
+            dashboard = (directory / "index.html").read_text(encoding="utf-8")
+            editor = (directory / "editor.html").read_text(encoding="utf-8")
+            self.assertIn('href="editor.html"', dashboard)
+            original = render_html(simulation_payload())
+            self.assertEqual(dashboard[dashboard.index("<script"):], original[original.index("<script"):])
+            self.assertIn('href="index.html"', editor)
+            self.assertIn('<details id="editing" open>', editor)
+            self.assertIn('value="start"', editor)
+            self.assertIn((ROOT / "simulation/editor.js").read_text(encoding="utf-8"), editor)
+
     def test_dashboard_payload_is_the_canonical_simulation_output(self):
         for fault_tick in (1, 8, 1000):
             payload = simulation_payload(fault_tick, seed=42, maps=3)

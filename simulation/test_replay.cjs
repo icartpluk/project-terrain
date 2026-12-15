@@ -131,6 +131,19 @@ const width=bank[0].grid[0].length;
 const clickCell=(x,y)=>element('editor').children[y*width+x].onclick();
 assert.equal(element('editor').children[0].disabled,true);
 assert.equal(element('editor').children[width+1].disabled,true);
+element('edit-tool').value='start';
+const goalRow=bank[0].grid.findIndex(row=>row.includes('G'));
+clickCell(bank[0].grid[goalRow].indexOf('G'),goalRow);
+assert.equal(element('editor').children[width+1].textContent,'S');
+clickCell(2,1);
+assert.equal(element('editor').children[width+1].textContent,'·');
+assert.equal(element('editor').children[width+2].textContent,'S');
+assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(parseMapFile(mapFileText()).start)',context)),[2,1]);
+element('edit-tool').value='goal';
+clickCell(3,1);
+assert.equal(element('route').textContent,'Planned route · 1 steps');
+element('restore-map').onclick();
+element('edit-tool').value='obstacle';
 element('play').onclick();
 clickCell(2,1);
 assert.equal(scheduled,null);
@@ -156,7 +169,7 @@ element('restore-map').onclick();
 assert.equal(element('status').textContent,'READY');
 assert.equal(element('editor').children[width+2].textContent,'·');
 assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(worlds)',context)),bank);
-console.log('Editor checks passed: Python parity, obstacles, destination, no route, cancellation and restore.');
+console.log('Editor checks passed: Python parity, obstacles, start, destination, route length, no route, cancellation and restore.');
 
 for(const [button,reason] of [['live-link','LINK LOSS'],['live-estop','E-STOP'],
                             ['live-unauthorized','UNAUTHORIZED COMMAND']]) {

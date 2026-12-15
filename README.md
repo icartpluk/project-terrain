@@ -2,6 +2,12 @@
 
 A lightweight deterministic grid simulation for studying reproducibility, abstract navigation and scripted fault responses in education and software research. Simulation only; not physical hardware validation.
 
+## Interactive map editor
+
+Open the [map editor](https://icartpluk.github.io/project-terrain/editor.html) from the dashboard on desktop or mobile. Place the start and destination, toggle obstacles and inspect the generated route. Choose normal navigation, link loss, E-stop or unauthorized command and press **Play**. During playback you can also trigger a simulated fault. **Reset** rewinds the current map. [Editing and JSON file controls](simulation/README.md) work locally in your browser.
+
+To preview both Pages documents locally, run `python presentation/build_site.py` and then `python -m http.server --directory _site`. Visit http://localhost:8000/. The standalone dashboard build remains available separately.
+
 ## Research and educational use
 
 TERRAIN's public grid simulator offers a lightweight environment for studying abstract navigation, reproducibility and scripted fault responses without specialized hardware or a high-fidelity physics engine. It is intended for educational exploration and independent technical review, not physical deployment or safety certification.

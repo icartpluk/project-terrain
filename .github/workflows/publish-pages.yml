@@ -26,7 +26,7 @@ jobs:
           python-version: '3.11'
 
       - name: Build dashboard from deterministic simulation
-        run: python presentation/build.py --output _site/index.html
+        run: python presentation/build_site.py
 
       - name: Add analytics to hosted dashboard only
         run: |
